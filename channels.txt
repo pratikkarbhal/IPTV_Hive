@@ -41,7 +41,7 @@ Sangeet Marathi
 !Zee Comedy Nation
 !Zee Horror Nights
 Sony Pal
-Sony Kal
+Sony Kal | Sony KAL Hindi 
 Sony Wah
 Sony Sab
 Sony Entertainment Television
@@ -56,7 +56,6 @@ Sony Max
 Zee Cinema
 =Star Gold
 &pictures
-NH BollyFlix
 The Movie Club
 The Movie Club +2
 
@@ -65,27 +64,27 @@ Green Gold TV
 Super Toons
 Sony Yay
 Manoranjan prime
-Cartoon Network India | Cartoon Network
+Cartoon Network (India) | Cartoon Network
 Pogo
 Hungama TV
-Nickelodeon India | Nickelodeon
-Disney Channel India | Disney Channel
+Nickelodeon (India) | Nickelodeon
+Disney Channel (India) | Disney Channel
 =Sonic
-Discovery Kids India | Discovery Kids
+Discovery Kids (India) | Discovery Kids
 Mr Bean Animated
 Takeshi's Castle
 
 #Infotainment
-Xplore | Xplore India
+Xplore | Xplore (India) 
 INWILD
-Discovery India | Discovery Hindi | Discovery Channel
-Animal Planet
+Discovery Channel (India) | Discovery Hindi | Discovery Channel
+Animal Planet (India) | Animal Planet (United States)
 Adventure Earth
-Sony BBC Earth | BBC Earth US | BBC Earth
+Sony BBC Earth | BBC Earth India | BBC Earth US
 History TV18
 Modern Marvels
-Discovery Turbo India | Discovery Turbo Hindi | Discovery Turbo
-Discovery Science India | Discovery Science Hindi | Discovery Science
+Discovery Turbo (India) | Discovery Turbo (United States) | Discovery Turbo
+Discovery Science (India) | Discovery Science (United States) | Discovery Science
 
 #Extras
 MotorVision
