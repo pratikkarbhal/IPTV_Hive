@@ -5,7 +5,6 @@ https://github.com/pratikkarbhal/CustomIPTVm3u8/blob/main/MAH-IPTV.m3u?raw=true
 https://iptv-org.github.io/iptv/countries/in.m3u
 https://github.com/iptv-org/iptv/blob/master/streams/in.m3u?raw=true
 https://github.com/iptv-org/iptv/blob/master/streams/in_distro.m3u?raw=true
-https://github.com/iptv-org/iptv/blob/master/streams/in_doordarshan.m3u?raw=true
 https://github.com/iptv-org/iptv/blob/master/streams/in_pishow.m3u?raw=true
 https://github.com/iptv-org/iptv/blob/master/streams/in_samsung.m3u?raw=true
 https://iptv-org.github.io/iptv/regions/sea.m3u
