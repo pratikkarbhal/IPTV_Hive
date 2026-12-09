@@ -64,27 +64,27 @@ Green Gold TV
 Super Toons
 Sony Yay
 Manoranjan prime
-=Cartoon Network (India) | =Cartoon Network
+CartoonNetwork.in
 Pogo
 Hungama TV
-=Nickelodeon (India) | =Nickelodeon
-=Disney Channel (India) | =Disney Channel
-=Sonic
-=Discovery Kids (India) | =Discovery Kids
+Nickelodeon.in
+DisneyChannel.in
+Sonic.in
+DiscoveryKids.in
 Mr Bean Animated
 Takeshi's Castle
 
 #Infotainment
-Xplore | Xplore (India) 
+Xplore.in | Xplore
 INWILD
-=Discovery Channel (India) | =Discovery Hindi | =Discovery Channel
-=Animal Planet (India) | =Animal Planet (United States)
+DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
+AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
 Adventure Earth
 =Sony BBC Earth | =BBC Earth India | =BBC Earth US
 History TV18
 Modern Marvels
-=Discovery Turbo (India) | =Discovery Turbo (United States) | =Discovery Turbo
-=Discovery Science (India) | =Discovery Science (United States) | =Discovery Science
+DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
+DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
 
 #Extras
 MotorVision
