@@ -41,6 +41,7 @@ One line is one channel in your playlist.
 | `Discovery -Turbo` | Excludes channels with that word |
 | `Aaj Tak Hindi \| AajTak` | Alternative names for the same channel, tried in order |
 | `!Channel Name` | No stream check. Uses the first match as is. For streams that only work from your country |
+| `101 \| Aaj Tak Hindi` | Fixed channel number (`tvg-chno`). If the channel is missing one day, the number is skipped |
 
 Lines starting with `#` are ignored.
 
@@ -53,6 +54,6 @@ Lines starting with `#` are ignored.
 ## Notes
 
 - Streams are checked from GitHub's US servers, so streams that only work from some countries may be dropped.
+- Streams with audio but no video are skipped. Set `CHECK_VIDEO = False` in `filter.py` to turn this off.
 - Channels with no working stream are left out and shown as `DEAD` in the Actions log.
 - If nothing works at all, the old playlist is kept.
-- 
