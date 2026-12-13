@@ -1,4 +1,9 @@
 # One channel per line. Case-insensitive, matches part of the channel name or tvg-id.
+# CHANNEL NUMBER: start the line with a number and |
+#   101 | Aaj Tak Hindi        -> shown as channel 101 (tvg-chno)
+#   The number never changes. If the channel has no working stream, that
+#   number is just skipped. Lines without a number get no fixed number.
+#
 # For exact search use = like =DiscoveryChannel
 # For adding exception use - like Discovery -Turbo -Science
 # For multiple name use | like abpmaza |abpmajha |abp majha
@@ -6,93 +11,94 @@
 #   !Channel Name            (for streams that only work from your country)
 #   !=Discovery              (can be combined with =)
 
-#Marathi news
-ABP Majha
-Saam TV
-News18 Marathi
-NDTV Marathi
-TV9 Marathi
-Zee 24 Tass
-Lokshahi News
-Jai Maharashtra
-RT India
+# Channel numbers: one block of 10 per category (kids uses 2 blocks).
+# Format:  NUMBER | name | alias ...    (see README for all options)
 
-#Marathi movies
-Zee Talkies
-ZEE Chitra Mandir
+# Marathi news (1-10)
+1 | ABP Majha
+2 | Saam TV
+3 | News18 Marathi
+4 | NDTV Marathi
+5 | TV9 Marathi
+6 | Zee 24 Tass
+7 | Lokshahi News
+8 | Jai Maharashtra
+9 | RT India
 
-#Marathi entertainment
-Shemaroo Marathi Bana
-Fakt Marathi
-Zee Yuva
-DD Sahyadri
-Sun Marathi
-Zee Marathi
-Star Pravah
-Colors Marathi
-Sony Marathi
+# Marathi entertainment
+11 | Zee Talkies
+12 | ZEE Chitra Mandir
+13 | Shemaroo Marathi Bana
+14 | Fakt Marathi
+15 | Zee Yuva
+16 | DD Sahyadri
+17 | Sun Marathi
+18 | Zee Marathi
+19 | Star Pravah
+20 | Colors Marathi
+21 | Sony Marathi
+22 | 9x Jhakaas
+23 | Maiboli
+24 | Sangeet Marathi
 
-#Marathi songs
-9x Jhakaas
-Maiboli
-Sangeet Marathi
+# Infotainment
+31 | Xplore.in | Xplore
+32 | INWILD
+33 | DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
+34 | AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
+35 | Adventure Earth
+36 | =Sony BBC Earth | =BBC Earth India | =BBC Earth US
+37 | History TV18
+38 | Modern Marvels
+39 | DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
+40 | DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
 
-#Hindi entertainment
-!Zee Comedy Nation
-!Zee Horror Nights
-Sony Pal
-Sony Kal | Sony KAL Hindi 
-Sony Wah
-Sony Sab
-Sony Entertainment Television
-!Zee South Flix
+# Hindi entertainment
+41 | !Zee Comedy Nation
+42 | !Zee Horror Nights
+43 | Sony Pal
+44 | Sony Kal | Sony KAL Hindi
+45 | Sony Wah
+46 | Sony Sab
+47 | Sony Entertainment Television
+48 | !Zee South Flix
 
-#Hindi movies
-Shemaroo Bollywood
-Colors Cineplex
-Colors Cineplex Bollywood
-Colors Cineplex Superhits
-Sony Max
-Zee Cinema
-=Star Gold
-&pictures
-The Movie Club
-The Movie Club +2
+# Kids
+51 | Green Gold TV
+52 | Super Toons
+53 | Sony Yay
+54 | Manoranjan prime
+55 | CartoonNetwork.in
+56 | Pogo
+57 | Hungama TV
+58 | Nickelodeon.in
+59 | DisneyChannel.in
+60 | Sonic.in
+61 | DiscoveryKids.in
+62 | Mr Bean Animated
+63 | Takeshi's Castle
 
-#kids
-Green Gold TV
-Super Toons
-Sony Yay
-Manoranjan prime
-CartoonNetwork.in
-Pogo
-Hungama TV
-Nickelodeon.in
-DisneyChannel.in
-Sonic.in
-DiscoveryKids.in
-Mr Bean Animated
-Takeshi's Castle
+# Hindi movies
+71 | Shemaroo Bollywood
+72 | Colors Cineplex
+73 | Colors Cineplex Bollywood
+74 | Colors Cineplex Superhits
+75 | Sony Max
+76 | Zee Cinema
+77 | =Star Gold
+78 | &pictures
+79 | The Movie Club
+80 | The Movie Club +2
 
-#Infotainment
-Xplore.in | Xplore
-INWILD
-DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
-AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
-Adventure Earth
-=Sony BBC Earth | =BBC Earth India | =BBC Earth US
-History TV18
-Modern Marvels
-DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
-DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
 
-#Extras
-MotorVision
-PowerNation
-=Star Movies
-Sony Pix
-Warner TV
-HBO
-Red Bull
-Watch Mojo
-InWonder
+
+# Extras (91-100)
+91 | MotorVision
+92 | PowerNation
+93 | =Star Movies
+94 | Sony Pix
+95 | Warner TV
+96 | HBO
+97 | Red Bull
+98 | Watch Mojo
+99 | InWonder
