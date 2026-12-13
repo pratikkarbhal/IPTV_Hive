@@ -1,36 +1,26 @@
 import re
+import shutil
+import subprocess
 import sys
 import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urljoin
 
 SOURCES_FILE = "sources.txt"   # playlist URLs, highest priority first
 WANTED_FILE = "channels.txt"   # one line = one channel; separate alternative names with |
 OUTPUT = "playlist.m3u"
 TIMEOUT = 10                   # seconds per stream check
 WORKERS = 20
-MAX_TRIES_PER_SOURCE = 8       # max candidates tested per channel per source
-SNIFF_SLOTS = 4                # max parallel stream inspections (be gentle to small servers)
-SNIFF_BYTES = 786432           # give up looking for the stream table after this many bytes
-SNIFF_SECONDS = 8              # ...or after this many seconds
+MAX_TRIES_PER_SOURCE = 5       # max candidates tested per channel per source
+CHECK_VIDEO = True             # skip streams that have audio but no video
+PROBE_SLOTS = 4                # max parallel ffprobe checks (be gentle to small servers)
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-# ---- Codec filter (modular) --------------------------------------------
-# Set FILTER_CODECS = False to switch the filter off completely.
-FILTER_CODECS = False
-# Video codecs your player cannot decode. Add more names if needed (e.g. "hevc", "mpeg1video").
-BLOCKED_VIDEO_CODECS = {"mpeg2video"}
-# -------------------------------------------------------------------------
-
 _cache, _lock = {}, threading.Lock()
-_sniff_slots = threading.BoundedSemaphore(SNIFF_SLOTS)
-
-# MPEG-TS stream types (from the stream table at the start of every TS stream)
-TS_VIDEO = {0x01: "mpeg1video", 0x02: "mpeg2video", 0x10: "mpeg4video",
-            0x1B: "h264", 0x20: "h264", 0x24: "hevc", 0x27: "hevc",
-            0x42: "cavs", 0xD1: "dirac", 0xEA: "vc1"}
+FFPROBE = shutil.which("ffprobe")
+_probe_slots = threading.BoundedSemaphore(PROBE_SLOTS)
+VIDEO_CODECS = ("avc", "hvc", "hev", "mp4v", "vp0", "vp8", "vp9", "av01", "dvh", "mpeg")
 
 
 def read_list(path):
@@ -38,9 +28,9 @@ def read_list(path):
         return [l.strip() for l in f if l.strip() and not l.startswith("#")]
 
 
-def fetch(url, timeout=60):
+def fetch(url):
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
+    with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", errors="replace")
 
 
@@ -66,8 +56,16 @@ def extinf(block):
 def search_text(block):
     line = extinf(block)
     m = re.search(r'tvg-id="([^"]*)"', line)
-    tvg = m.group(1) if m else ""
-    return f"{line.split(',', 1)[-1]} {tvg}".lower()
+    tvg_id = m.group(1) if m else ""
+    return f"{line.split(',', 1)[-1]} {tvg_id}".lower()
+
+
+def matches(term, block):
+    """Match if the term is a substring, or all its words appear in the name (any order, extra words allowed)."""
+    text = search_text(block)
+    if term in text:
+        return True
+    return set(re.findall(r"\w+", term)) <= set(re.findall(r"\w+", text))
 
 
 def tokens(text):
@@ -137,144 +135,64 @@ def get_entries(i, url):
         return _cache[i]
 
 
-# ---- Stream inspection (pure Python, replaces ffprobe) -------------------
-def _ts_sync(buf):
-    """Offset of the first 188-byte TS packet boundary, or -1."""
-    for i in range(min(188, len(buf) - 376)):
-        if buf[i] == 0x47 and buf[i + 188] == 0x47 and buf[i + 376] == 0x47:
-            return i
-    return -1
-
-
-def parse_ts(buf):
-    """Read the stream table (PAT -> PMT) from MPEG-TS bytes.
-    Returns {"video": set_of_codec_names} when found,
-    "more" if the table is not in the data yet, "no" if this is not MPEG-TS."""
-    if len(buf) < 188 * 3 + 1:
-        return "more"
-    start = _ts_sync(buf)
-    if start < 0:
-        return "no"
-    pmt_pid = None
-    sections = {}                                   # pid -> section being assembled
-    for pos in range(start, len(buf) - 187, 188):
-        pkt = buf[pos:pos + 188]
-        if pkt[0] != 0x47:
-            continue
-        pid = ((pkt[1] & 0x1F) << 8) | pkt[2]
-        wanted = (pid == 0) if pmt_pid is None else (pid == pmt_pid)
-        if not wanted:
-            continue
-        afc = (pkt[3] >> 4) & 3
-        if not afc & 1:
-            continue
-        off = 4 + (1 + pkt[4] if afc & 2 else 0)
-        if off >= 188:
-            continue
-        payload = pkt[off:]
-        if pkt[1] & 0x40:                           # a new section starts here
-            ptr = payload[0]
-            sections[pid] = bytearray(payload[1 + ptr:])
-        elif pid in sections:
-            sections[pid] += payload
-        else:
-            continue
-        sec = sections[pid]
-        if len(sec) < 3:
-            continue
-        length = ((sec[1] & 0x0F) << 8) | sec[2]
-        if len(sec) < 3 + length:
-            continue                                # section continues in the next packet
-        if pid == 0 and sec[0] == 0x00:             # PAT: find the first program's PMT
-            body = sec[8:3 + length - 4]
-            for k in range(0, len(body) - 3, 4):
-                if (body[k] << 8) | body[k + 1] != 0:
-                    pmt_pid = ((body[k + 2] & 0x1F) << 8) | body[k + 3]
-                    break
-            sections.pop(pid, None)
-        elif pid == pmt_pid and sec[0] == 0x02:     # PMT: list of streams
-            i = 12 + (((sec[10] & 0x0F) << 8) | sec[11])
-            end = 3 + length - 4
-            video = set()
-            while i + 5 <= end:
-                st = sec[i]
-                if st in TS_VIDEO:
-                    video.add(TS_VIDEO[st])
-                i += 5 + (((sec[i + 3] & 0x0F) << 8) | sec[i + 4])
-            return {"video": video}
-        else:
-            sections.pop(pid, None)
-    return "more"
-
-
-def sniff_ts(read, first=b""):
-    """Read a stream until its stream table shows up.
-    Returns {"video": set}, or None if unknown (stream is then kept)."""
-    buf = bytearray(first)
-    deadline = time.time() + SNIFF_SECONDS
-    try:
-        with _sniff_slots:
-            while True:
-                res = parse_ts(bytes(buf))
-                if res == "no":
-                    return None
-                if res != "more":
-                    return res
-                if len(buf) >= SNIFF_BYTES or time.time() > deadline:
-                    return None
-                chunk = read(16384)
-                if not chunk:
-                    return None
-                buf += chunk
-    except Exception:
-        return None
-
-
-def hls_segment_url(url, text, depth=0):
-    """Follow an HLS playlist (master -> media) down to its newest segment URL, or None."""
+def hls_has_video(text):
+    """HLS playlist: True = has video, False = audio only, None = can't tell."""
     lines = [l.strip() for l in text.splitlines()]
-    if any(l.startswith("#EXT-X-MAP") for l in lines):
-        return None                                 # fMP4/CMAF segments, not MPEG-TS
-    for n, l in enumerate(lines):
-        if l.startswith("#EXT-X-STREAM-INF"):       # master playlist: take first variant
-            nxt = next((x for x in lines[n + 1:] if x and not x.startswith("#")), None)
-            if not nxt or depth >= 2:
-                return None
-            sub = urljoin(url, nxt)
-            return hls_segment_url(sub, fetch(sub, TIMEOUT), depth + 1)
+    variants = [l for l in lines if l.startswith("#EXT-X-STREAM-INF")]
+    if variants:
+        unknown = False
+        for v in variants:
+            if "RESOLUTION=" in v.upper():
+                return True
+            m = re.search(r'CODECS="([^"]*)"', v, re.I)
+            if not m:
+                unknown = True
+                continue
+            if any(c.strip().lower().startswith(VIDEO_CODECS) for c in m.group(1).split(",")):
+                return True
+        return None if unknown else False
     segs = [l for l in lines if l and not l.startswith("#")]
-    return urljoin(url, segs[-1]) if segs else None
-
-
-def sniff_hls(url):
-    """Look inside the newest segment of an HLS stream."""
-    try:
-        seg = hls_segment_url(url, fetch(url, TIMEOUT))
-        if not seg:
-            return None
-        req = urllib.request.Request(seg, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return sniff_ts(r.read)
-    except Exception:
-        return None
-
-
-# ---- Codec filter function (modular) -------------------------------------
-def codec_ok(url, info):
-    """False if every video stream in `info` uses a blocked codec."""
-    if not FILTER_CODECS:
-        return True
-    video = info["video"]
-    if video and video <= BLOCKED_VIDEO_CODECS:
-        print(f"BLOCKED CODEC skipped ({', '.join(sorted(video))}): {url}")
+    if segs and all(re.search(r"\.(aac|mp3|m4a|ac3)(\?|$)", x, re.I) for x in segs):
         return False
-    return True
-# -------------------------------------------------------------------------
+    return None
+
+
+def probe(url, seconds):
+    """Ask ffprobe what is inside the stream. Returns its lines, or None if it failed."""
+    cmd = [FFPROBE, "-v", "error", "-analyzeduration", str(seconds * 1_000_000),
+           "-probesize", str(seconds * 2_000_000), "-rw_timeout", str((seconds + 8) * 1_000_000),
+           "-user_agent", HEADERS["User-Agent"],
+           "-show_entries", "stream=codec_type,codec_name", "-of", "csv=p=0", url]
+    with _probe_slots:
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=seconds + 25)
+        except Exception:
+            return None
+    if r.returncode != 0:
+        return None
+    return [l.strip() for l in r.stdout.splitlines() if l.strip()]
+
+
+def only_audio(url):
+    """Returns what ffprobe saw (e.g. 'aac,audio') if the stream is audio only, else None.
+    A quick look first; a stream is only called audio-only if a longer look agrees."""
+    if not FFPROBE:
+        return None
+    seen = None
+    for seconds in (3, 12):
+        lines = probe(url, seconds)
+        if lines is None:
+            return None                      # could not read it - keep the stream
+        kinds = {t for l in lines for t in l.split(",")}
+        if "video" in kinds or "audio" not in kinds:
+            return None
+        seen = "; ".join(dict.fromkeys(lines))
+        if seconds == 3:
+            time.sleep(1)                    # let the server free the connection
+    return seen
 
 
 def is_alive(url):
-    inspect = FILTER_CODECS                         # only look inside streams if the filter is on
-    is_hls, info = False, None
     try:
         req = urllib.request.Request(url, headers=HEADERS)
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
@@ -288,28 +206,54 @@ def is_alive(url):
             if is_hls:
                 if b"#EXTM3U" not in chunk:
                     return False
-            elif inspect:
-                # raw TS (e.g. Tvheadend): keep reading the same connection
-                info = sniff_ts(r.read, chunk)
+                if CHECK_VIDEO and hls_has_video(chunk.decode("utf-8", "replace")) is False:
+                    print(f"AUDIO-ONLY skipped (HLS playlist): {url}")
+                    return False
+                return True
     except Exception:
         return False
-
-    if is_hls and inspect:
-        info = sniff_hls(url)
-
-    if info:                                        # None = could not tell -> keep stream
-        if not codec_ok(url, info):                 # <-- only call into the codec filter
+    # not an HLS playlist (e.g. raw TS from Tvheadend): look inside the stream
+    if CHECK_VIDEO:
+        seen = only_audio(url)
+        if seen:
+            print(f"AUDIO-ONLY skipped: {url} (ffprobe saw: {seen})")
             return False
     return True
+
+
+def parse_line(line):
+    """Line format: [!][NUMBER |] [!]name [| alias ...]  ->  (number, nocheck, aliases)"""
+    body = line.strip()
+    nocheck = body.startswith("!")                   # ! = use without testing
+    parts = [p.strip() for p in body.lstrip("!").split("|")]
+    number = None
+    if len(parts) > 1 and re.fullmatch(r"\d+", parts[0]) and any(parts[1:]):
+        number = int(parts[0])                       # fixed channel number
+        parts = parts[1:]
+    if parts and parts[0].startswith("!"):
+        nocheck = True
+        parts[0] = parts[0].lstrip("!").strip()
+    return number, nocheck, [p for p in parts if p]
+
+
+def set_chno(block, number):
+    """Add tvg-chno to the #EXTINF line (replacing any the source already had)."""
+    if number is None:
+        return block
+    out = []
+    for l in block:
+        if l.startswith("#EXTINF"):
+            l = re.sub(r'\s+tvg-chno="[^"]*"', "", l)
+            l = re.sub(r"^(#EXTINF:[^\s,]+)", rf'\1 tvg-chno="{number}"', l, count=1)
+        out.append(l)
+    return out
 
 
 def resolve(args):
     """Sources in priority order; within a source, aliases in the order written.
     Stops at the first working stream."""
     line, sources = args
-    nocheck = line.lstrip().startswith("!")          # ! = use without testing
-    body = line.lstrip().lstrip("!")
-    aliases = [a.strip() for a in body.split("|") if a.strip()]
+    _, nocheck, aliases = parse_line(line)
     for i, src in enumerate(sources):
         entries = get_entries(i, src)
         seen, tries = set(), 0
@@ -338,10 +282,15 @@ def main():
     with ThreadPoolExecutor(WORKERS) as ex:
         results = list(ex.map(resolve, [(t, sources) for t in terms]))  # keeps channels.txt order
 
+    numbers = [parse_line(t)[0] for t in terms if parse_line(t)[0] is not None]
+    for n in sorted(set(numbers)):
+        if numbers.count(n) > 1:
+            print(f"WARNING: channel number {n} is used more than once")
+
     out, used = [], set()
     for line, block, url, src in results:
-        unchecked = line.lstrip().startswith("!")
-        term = line.lstrip().lstrip("!").split("|")[0].strip()
+        number, unchecked, aliases = parse_line(line)
+        term = (f"{number} " if number is not None else "") + (aliases[0] if aliases else line)
         if url is None:
             print(f"DEAD   {term} (nothing worked in any source)")
             continue
@@ -353,7 +302,7 @@ def main():
         if unchecked:
             note += " [unchecked]"
         print(f"OK     {term} -> {clean_name(block)} (source {src + 1}){note}")
-        out.append((block, url))
+        out.append((set_chno(block, number), url))
 
     if not out:
         print("No working streams - not overwriting playlist.")
@@ -368,3 +317,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+                              
