@@ -41,6 +41,16 @@
 23 | Maiboli
 24 | Sangeet Marathi
 
+# Hindi entertainment
+33 | !Zee Comedy Nation
+34 | !Zee Horror Nights
+35 | Sony Pal
+36 | Sony Kal | Sony KAL Hindi
+37 | Sony Wah
+38 | Sony Sab
+39 | Sony Entertainment Television
+40 | !Zee South Flix
+
 # Infotainment
 44 | History TV18
 45 | INWILD
@@ -53,15 +63,6 @@
 52 | DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
 53 | DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
 
-# Hindi entertainment
-33 | !Zee Comedy Nation
-34 | !Zee Horror Nights
-35 | Sony Pal
-36 | Sony Kal | Sony KAL Hindi
-37 | Sony Wah
-38 | Sony Sab
-39 | Sony Entertainment Television
-40 | !Zee South Flix
 
 # Kids
 55 | Green Gold TV
@@ -79,26 +80,26 @@
 67 | Takeshi's Castle
 
 # Hindi movies
-71 | Shemaroo Bollywood
-72 | Colors Cineplex
-73 | Colors Cineplex Bollywood
-74 | Colors Cineplex Superhits
-75 | Sony Max
-76 | Zee Cinema
-77 | =Star Gold
-78 | &pictures
-79 | The Movie Club
-80 | The Movie Club +2
+77 | Shemaroo Bollywood
+78 | Colors Cineplex
+79 | Colors Cineplex Bollywood
+80 | Colors Cineplex Superhits
+81 | Sony Max
+82 | Zee Cinema
+83 | =Star Gold
+84 | &pictures
+85 | The Movie Club
+86 | The Movie Club +2
 
 
 
 # Extras (91-100)
-91 | MotorVision
-92 | PowerNation
-93 | =Star Movies
-94 | Sony Pix
-95 | Warner TV
-96 | HBO
-97 | Red Bull
-98 | Watch Mojo
-99 | InWonder
+99 | Red Bull
+100 | PowerNation
+101 | =Star Movies
+102 | Sony Pix
+103 | Warner TV
+104 | HBO
+105 | MotorVision
+106 | Watch Mojo
+107 | InWonder
