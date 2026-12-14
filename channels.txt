@@ -27,13 +27,13 @@
 
 # Marathi entertainment
 11 | DD Sahyadri
-12 | ZEE Chitra Mandir
+12 | Fakt Marathi
 13 | Shemaroo Marathi Bana
-14 | Fakt Marathi
-15 | Zee Yuva
-16 | Zee Talkies
+14 | Zee Talkies
+15 | ZEE Chitra Mandir
+16 | Zee Marathi
 17 | Sun Marathi
-18 | Zee Marathi
+18 | Zee Yuva
 19 | Star Pravah
 20 | Colors Marathi
 21 | Sony Marathi
@@ -53,12 +53,12 @@
 
 # Infotainment
 44 | History TV18
-45 | INWILD
+45 | Xplore.in | Xplore
 46 | DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
 47 | AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
 48 | Adventure Earth
 49 | =Sony BBC Earth | =BBC Earth India | =BBC Earth US
-50 | Xplore.in | Xplore
+50 | INWILD
 51 | Modern Marvels
 52 | DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
 53 | DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
