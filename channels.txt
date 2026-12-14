@@ -42,41 +42,41 @@
 24 | Sangeet Marathi
 
 # Infotainment
-31 | Xplore.in | Xplore
-32 | INWILD
-33 | DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
-34 | AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
-35 | Adventure Earth
-36 | =Sony BBC Earth | =BBC Earth India | =BBC Earth US
-37 | History TV18
-38 | Modern Marvels
-39 | DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
-40 | DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
+44 | Xplore.in | Xplore
+45 | INWILD
+46 | DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
+47 | AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
+48 | Adventure Earth
+49 | =Sony BBC Earth | =BBC Earth India | =BBC Earth US
+50 | History TV18
+51 | Modern Marvels
+52 | DiscoveryTurbo.in | DiscoveryTurbo.us | DiscoveryTurbo.uk
+53 | DiscoveryScience.in | DiscoveryScience.us | DiscoveryScience.uk
 
 # Hindi entertainment
-41 | !Zee Comedy Nation
-42 | !Zee Horror Nights
-43 | Sony Pal
-44 | Sony Kal | Sony KAL Hindi
-45 | Sony Wah
-46 | Sony Sab
-47 | Sony Entertainment Television
-48 | !Zee South Flix
+33 | !Zee Comedy Nation
+34 | !Zee Horror Nights
+35 | Sony Pal
+36 | Sony Kal | Sony KAL Hindi
+37 | Sony Wah
+38 | Sony Sab
+39 | Sony Entertainment Television
+40 | !Zee South Flix
 
 # Kids
-51 | Green Gold TV
-52 | Super Toons
-53 | Sony Yay
-54 | Manoranjan prime
-55 | CartoonNetwork.in
-56 | Pogo
-57 | Hungama TV
-58 | Nickelodeon.in
-59 | DisneyChannel.in
-60 | Sonic.in
-61 | DiscoveryKids.in
-62 | Mr Bean Animated
-63 | Takeshi's Castle
+55 | Green Gold TV
+56 | Super Toons
+57 | Sony Yay
+58 | Manoranjan prime
+59 | CartoonNetwork.in
+60 | Pogo
+61 | Hungama TV
+62| Nickelodeon.in
+63 | DisneyChannel.in
+64 | Sonic.in
+65 | DiscoveryKids.in
+66 | Mr Bean Animated
+67 | Takeshi's Castle
 
 # Hindi movies
 71 | Shemaroo Bollywood
