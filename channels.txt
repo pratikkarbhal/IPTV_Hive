@@ -26,12 +26,12 @@
 9 | RT India
 
 # Marathi entertainment
-11 | Zee Talkies
+11 | DD Sahyadri
 12 | ZEE Chitra Mandir
 13 | Shemaroo Marathi Bana
 14 | Fakt Marathi
 15 | Zee Yuva
-16 | DD Sahyadri
+16 | Zee Talkies
 17 | Sun Marathi
 18 | Zee Marathi
 19 | Star Pravah
