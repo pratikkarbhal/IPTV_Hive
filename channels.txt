@@ -53,7 +53,7 @@
 
 # Infotainment
 44 | History TV18
-45 | Xplore.in | Xplore
+45 | travelxp.in | travelxp | xplore
 46 | DiscoveryChannel.in | DiscoveryChannel.us | DiscoveryChannel.uk
 47 | AnimalPlanet.in | AnimalPlanet.us | AnimalPlanet.uk
 48 | Adventure Earth
