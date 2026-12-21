@@ -72,7 +72,7 @@
 59 | CartoonNetwork.in
 60 | Pogo
 61 | Hungama TV
-62| Nickelodeon.in
+62 | Nickelodeon.in
 63 | DisneyChannel.in
 64 | Sonic.in
 65 | DiscoveryKids.in
