@@ -1,6 +1,6 @@
 
 <p align="center">
-  <img src="https://img.shields.io/badge/🐝-IPTV_HIVE-FFC107?style=for-the-badge&labelColor=111111" alt="IPTV Hive" width="100%">
+  <img src="https://img.shields.io/badge/🐝-IPTV_HIVE-FFC107?style=for-the-badge&labelColor=111111" alt="IPTV Hive" width="80%">
   <br>
     Your favourite channels, always ready.
   
