@@ -1,4 +1,12 @@
-![banner](banner.png)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/🐝-IPTV_HIVE-FFC107?style=for-the-badge&labelColor=111111" alt="IPTV Hive">
+  <br>
+    Your favourite channels, always ready.
+  
+----
+
+
 [![Update playlist](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml/badge.svg)](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml)
 
 
