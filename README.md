@@ -1,4 +1,3 @@
-# IPTV Hive
 ![banner](banner.png)
 [![Update playlist](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml/badge.svg)](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml)
 
