@@ -7,7 +7,7 @@
 ----
 
 
-[![bot activity](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml/badge.svg)](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml)
+[![update playlist](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml/badge.svg)](https://github.com/pratikkarbhal/IPTV_Hive/actions/workflows/update-playlist.yml)
 
 
 An IPTV playlist that updates itself. It picks only the channels you want from several community playlists, tests each stream, and keeps the first one that works.
